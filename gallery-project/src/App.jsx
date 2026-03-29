@@ -1,0 +1,74 @@
+import React, { useEffect,useState } from "react";
+import axios from "axios";
+const App = () => {
+  const [first, setfirst] = useState([]);
+  const [index, setindex] = useState(1);
+  const getdata = async () => {
+    const res = await axios.get(
+      `https://picsum.photos/v2/list?page=${index}&limit=30`
+    );
+    setfirst(res.data);
+    console.log(res.data);
+  };
+  useEffect(function(){
+    getdata();
+  },[index])
+
+  let printuserdata = "no user available";
+
+  if (first.length > 0) {
+    printuserdata = first.map(function (elem,idx) {
+      return (
+        <div key={idx}>
+          <a href={elem.url} target="_blank">
+            <diV className="h-40 w-44 bg-white rounded-xl">
+              <img
+                className="h-full w-full object-cover  "
+                src={elem.download_url}
+                alt=""
+              />
+            </diV>
+            <div>
+              {" "}
+              <h2>{elem.author}</h2>
+            </div>
+          </a>
+        </div>
+      );
+    });
+  }
+  return (
+    <div className="bg-black overflow-auto h-screen p-4 text-white">
+      {/* <button
+        onClick={getdata}
+        className="bg-green-600 mb-3 active:scale-95  px-5 py-2  rounded text-white"
+      >
+        get data
+      </button> */}
+
+      <div className="flex flex-wrap gap-5"> {printuserdata} </div>
+      <div className="flex justify-center gap-6 items-center p-4">
+        <button
+          onClick={() => {
+            if (index > 1) {
+              setindex(index - 1);
+            }
+          }}
+          className="bg-amber-400 text-black rounded px-4 py-2 font-semibold text-sm"
+        >
+          prev
+        </button>
+        <button
+          onClick={() => {
+              setindex(index + 1);
+          }}
+          className="bg-amber-400 text-black rounded px-4 py-2 font-semibold text-sm"
+        >
+          next
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default App;
